@@ -1,0 +1,331 @@
+/* * Phase 1: High-Performance Typography & Luxury Aesthetics
+ * Level 7: Box Model Normalization 
+ */
+:root {
+    /* Level 12: Custom CSS Properties (Live State Bridge) */
+    --scroll-y: 0;
+    --scroll-velocity: 0;
+    --vw: 1vw;
+    --vh: 1dvh;
+    
+    /* Aesthetics */
+    --color-text: #FFFFFF;
+    --color-glass: rgba(10, 15, 12, 0.4);
+    --font-primary: system-ui, -apple-system, sans-serif;
+    
+    /* Level 11: Safe Area Insets */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Level 20: Text-Rendering Optimization */
+html {
+    font-size: clamp(16px, 1.2vw + 1rem, 24px);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none; /* Prevents bounce effect on Mac/iOS */
+    background-color: #050505; /* Fallback for WebGL */
+}
+
+body {
+    font-family: var(--font-primary);
+    color: var(--color-text);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* --- WebGL Canvas Layer --- */
+#webgl-engine {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100dvh;
+    z-index: 0;
+    pointer-events: none; /* Level 14: Let clicks pass through initially */
+}
+
+/* --- UI Matrix Layer --- */
+.ui-matrix {
+    position: relative;
+    width: 100%;
+    z-index: 10;
+}
+
+/* Level 75: The "Spacer Div" Architecture */
+.scroll-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 500vh; /* 5 screen lengths of scroll narrative */
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Level 13: Z-Index Stacking Contexts (Isolation) */
+.ui-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100dvh;
+    isolation: isolate; 
+    pointer-events: none; /* Only children should intercept clicks */
+    display: grid;
+    grid-template-rows: auto 1fr;
+    padding: calc(2rem + var(--safe-top)) 2rem calc(2rem + var(--safe-bottom));
+}
+
+.luxury-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: auto;
+}
+
+/* Level 19 & 25: Tracking and Text Shadows */
+.hero-title {
+    font-size: clamp(3rem, 8vw, 8rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    /* Transform bound to JS Proxy state for pure hardware acceleration */
+    transform: translate3d(0, calc(var(--scroll-y) * -0.2px), 0);
+    will-change: transform; /* Level 39 */
+}
+
+.telemetry-data {
+    font-family: monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+    /* Level 21: Glassmorphism */
+    background: var(--color-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+
+/* --- Phase 3/4 Additions: Dynamic Data Grid & FLIP Cards --- */
+.scroll-trigger {
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    pointer-events: none;
+    /* border-top: 1px solid red; Uncomment to debug tripwire geometry */
+}
+
+/* Level 5: CSS Grid Architecture */
+.data-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    align-content: end;
+    width: 100%;
+    pointer-events: auto; /* Re-enable clicks for cards */
+}
+
+/* Level 21 & 22: Glassmorphism & GPU Accelerated UI */
+.portfolio-card {
+    background: var(--color-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    will-change: transform, opacity;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.card-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.card-metric {
+    font-family: monospace;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.card-desc {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 0.5rem;
+}
+
+/* Level 29: Magnetic UI Hover State prep */
+.portfolio-card:hover {
+    background: rgba(20, 25, 22, 0.6);
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px) !important;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+
+/* --- Phase 6 Additions: Hardware Cursor & Magnetic Physics --- */
+
+/* Disable native cursor globally on pointing devices */
+@media (pointer: fine) {
+    body, *, *::before, *::after {
+        cursor: none !important;
+    }
+}
+
+/* Level 27: Hardware-Accelerated Cursor */
+.lux-cursor {
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 20px; 
+    height: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    pointer-events: none; /* Let clicks pass through to UI */
+    z-index: 9999;
+    transform: translate3d(-50%, -50%, 0);
+    /* Level 39: Force GPU allocation */
+    will-change: transform, width, height, background-color;
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                height 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                background-color 0.3s ease,
+                border-color 0.3s ease;
+}
+
+/* Magnetic Interaction State */
+.lux-cursor.is-magnetic {
+    width: 60px; 
+    height: 60px;
+    background-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Level 29 prep: Smooth release for magnetic elements */
+.card-content {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+}
+
+/* Override fast transition during active JS tracking */
+.portfolio-card.is-active .card-content {
+    transition: transform 0.05s linear;
+}
+
+
+/* --- Phase 8 Additions: Hardware-Accelerated Variable Morphing --- */
+
+/* Establish transition physics on all elements consuming variables */
+html, body, .telemetry-data, .hero-title, .card-title, .card-metric, .card-desc {
+    transition: background-color 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+                color 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+                text-shadow 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base theme is 'stream' (implied). The 'canopy' theme overwrites memory variables. */
+html[data-theme="canopy"] {
+    /* Deep forest aesthetics */
+    --color-text: #C4E3D4; /* Soft luminescent green */
+    --color-glass: rgba(5, 12, 8, 0.85); /* Deep, dense occlusion */
+}
+
+/* Shift the hero text shadow to match the darker environment */
+html[data-theme="canopy"] .hero-title {
+    text-shadow: 0 10px 40px rgba(0, 20, 10, 0.9);
+}
+
+
+/* --- Phase 12 Additions: God Mode Admin Panel --- */
+.god-mode-panel {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 340px;
+    background: rgba(5, 8, 10, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 255, 204, 0.3);
+    border-radius: 8px;
+    padding: 1.5rem;
+    color: #fff;
+    font-family: monospace;
+    z-index: 10000;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    transform: translateY(150%) scale(0.9);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+}
+
+.god-mode-panel.is-visible {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.gm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+
+.gm-header h3 { font-size: 0.9rem; color: #00ffcc; letter-spacing: 1px; }
+.gm-status { font-size: 0.7rem; color: #00ffcc; letter-spacing: 1px; }
+
+.gm-control-group { margin-bottom: 1.2rem; }
+.gm-label-row { display: flex; justify-content: space-between; align-items: center; }
+.gm-control-group label { display: block; font-size: 0.75rem; color: #888; margin-bottom: 0.5rem; letter-spacing: 0.5px; }
+
+.gm-btn {
+    background: transparent;
+    border: 1px solid #888;
+    color: #888;
+    padding: 0.3rem 0.8rem;
+    font-family: monospace;
+    font-size: 0.7rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.gm-btn:hover { border-color: #fff; color: #fff; }
+.gm-btn.is-active { background: rgba(255, 51, 102, 0.2); border-color: #ff3366; color: #ff3366; }
+
+.gm-slider {
+    width: 100%;
+    accent-color: #00ffcc;
+    cursor: pointer;
+    margin-bottom: 0.3rem;
+}
+
+.gm-slider:disabled { opacity: 0.3; cursor: not-allowed; }
+.gm-val-display { font-size: 0.85rem; color: #fff; text-align: right; }

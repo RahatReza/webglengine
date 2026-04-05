@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Procedural Terrain Matrix</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link rel="stylesheet" href="./css/core.css">
+</head>
+<body>
+    
+    <div id="lux-cursor" class="lux-cursor"></div>
+    <canvas id="webgl-engine" aria-hidden="true"></canvas>
+
+    <main id="universal-ui" class="ui-matrix" aria-live="polite">
+        
+        <div id="scroll-track" class="scroll-track"></div>
+
+        <section id="ui-overlay" class="ui-overlay">
+            
+            <header class="luxury-header">
+                <h1 class="hero-title" data-split-text>THE STREAM</h1>
+                <div class="telemetry-data">
+                    <span id="coord-display">Z-Depth: 0.000</span>
+                </div>
+            </header>
+
+            <article class="data-grid" id="portfolio-data">
+                </article>
+
+        </section>
+    </main>
+
+    <script type="module" src="./js/app.js"></script>
+</body>
+</html>
+

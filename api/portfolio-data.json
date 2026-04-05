@@ -1,0 +1,6 @@
+[
+    { "id": "c1", "triggerId": "trig-1", "thresholdPosition": "15%", "title": "HYDRO-DYNAMICS", "val": "99.8% FLOW", "desc": "Procedural noise vector mapping active." },
+    { "id": "c2", "triggerId": "trig-2", "thresholdPosition": "35%", "title": "BRIDGE TELEMETRY", "val": "STRUCTURAL OK", "desc": "Load-bearing geometric matrix stabilized." },
+    { "id": "c3", "triggerId": "trig-3", "thresholdPosition": "55%", "title": "CANOPY OCCLUSION", "val": "Z-INDEX 84", "desc": "Spatial depth masking enabled for foliage." },
+    { "id": "c4", "triggerId": "trig-4", "thresholdPosition": "75%", "title": "VOLUMETRIC LIGHT", "val": "LUX-MAX 400", "desc": "Raymarching algorithm rendering god-rays." }
+]
